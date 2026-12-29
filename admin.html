@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <title>VALTORA CONTROL CENTER</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">V</span>
+      <span>VALTORA <small>CONTROL CENTER</small></span>
+    </a>
+    <span class="secure-label">● SECURE ACCESS</span>
+  </header>
+
+  <main class="page">
+    <section class="login-card" id="loginCard">
+      <div class="eyebrow">ASTRION STUDIOS · MANAGEMENT</div>
+      <div class="logo">V</div>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to your VALTORA control center.</p>
+
+      <form id="loginForm">
+        <label>Email Address</label>
+        <input id="email" type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter your password" required>
+
+        <button type="submit" id="loginButton">ACCESS CONTROL CENTER →</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+
+      <div class="login-footer">Protected management environment</div>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <div class="eyebrow">MANAGEMENT OVERVIEW</div>
+          <h1>Control Center</h1>
+          <p class="subtitle">Welcome, <span id="memberName">Owner</span>.</p>
+        </div>
+        <button id="logoutButton" class="logout">LOG OUT</button>
+      </div>
+
+      <div class="owner-banner">
+        <span class="owner-symbol">◆</span>
+        <div>
+          <strong id="roleLabel">VALTORA MEMBER</strong>
+          <p id="accountStatus">Checking account status...</p>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="section-heading">CONTROL MODULES</div>
+      <div class="module-grid">
+        <article class="module">
+          <span class="module-icon">♙</span>
+          <h3>Members</h3>
+          <p>View and manage authorized accounts.</p>
+          <button data-module="members">OPEN MODULE →</button>
+        </article>
+        <article class="module">
+          <span class="module-icon">⌘</span>
+          <h3>Permissions</h3>
+          <p>Review member access permissions.</p>
+          <button data-module="permissions">OPEN MODULE →</button>
+        </article>
+        <article class="module">
+          <span class="module-icon">◷</span>
+          <h3>Access History</h3>
+          <p>Review recorded account changes.</p>
+          <button data-module="history">OPEN MODULE →</button>
+        </article>
+      </div>
+      <p id="moduleMessage" class="message"></p>
+    </section>
+  </main>
+
+  <footer>© 2026 VALTORA ROLEPLAY · ASTRION STUDIOS</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
