@@ -1,1 +1,687 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080610">
+
+<title>VALTORA ROLEPLAY | Official Website</title>
+<meta name="description" content="Enter VALTORA ROLEPLAY, a next-generation multiplayer roleplay experience. Discover a new city, build your identity and create your own story.">
+<meta property="og:title" content="VALTORA ROLEPLAY">
+<meta property="og:description" content="Your identity. Your journey. Your story. The next generation roleplay experience.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#080610;
+ --panel:#120d20;
+ --purple:#a46aff;
+ --blue:#31d2ff;
+ --white:#f8f6ff;
+ --muted:#aaa4bb;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth}
+body {
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Inter',sans-serif;
+ overflow-x:hidden;
+}
+a {text-decoration:none;color:inherit}
+
+.navbar {
+ height:80px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:100;
+ background:rgba(8,6,16,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(155,92,255,.17);
+}
+
+.logo {
+ font-family:'Orbitron',sans-serif;
+ font-weight:900;
+ font-size:23px;
+ letter-spacing:2px;
+}
+.logo span {color:var(--purple)}
+
+.nav-links {
+ display:flex;
+ gap:27px;
+ align-items:center;
+}
+.nav-links a {
+ color:#d0c9dc;
+ font-size:12px;
+ font-weight:700;
+ transition:.3s;
+}
+.nav-links a:hover {color:var(--blue)}
+
+.nav-button {
+ padding:13px 19px;
+ border-radius:7px;
+ background:linear-gradient(110deg,#a46aff,#6542df);
+ font-size:11px;
+ font-weight:800;
+}
+
+.menu-btn {
+ display:none;
+ background:none;
+ color:white;
+ border:0;
+ font-size:26px;
+ cursor:pointer;
+}
+
+.hero {
+ min-height:850px;
+ height:100vh;
+ max-height:1050px;
+ display:flex;
+ align-items:center;
+ padding:130px 9% 80px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(8,6,16,.98),rgba(8,6,16,.75),rgba(8,6,16,.25)),
+ linear-gradient(0deg,#080610,transparent 45%),
+ url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+
+.hero:before {
+ content:"";
+ position:absolute;
+ width:450px;
+ height:450px;
+ background:var(--purple);
+ filter:blur(180px);
+ opacity:.22;
+ right:5%;
+ top:20%;
+}
+
+.hero-content {
+ max-width:760px;
+ position:relative;
+ z-index:2;
+ animation:appear 1.1s ease;
+}
+
+.eyebrow {
+ color:var(--blue);
+ font-size:11px;
+ letter-spacing:5px;
+ font-weight:800;
+ margin-bottom:25px;
+}
+
+.hero h1 {
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(48px,8vw,100px);
+ font-weight:900;
+ line-height:1.08;
+ letter-spacing:-3px;
+}
+.hero h1 span {
+ display:block;
+ background:linear-gradient(100deg,#bd91ff,#4bd8ff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero-description {
+ color:#c1bbce;
+ max-width:550px;
+ line-height:1.9;
+ font-size:15px;
+ margin:27px 0 35px;
+}
+
+.hero-buttons {
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.btn {
+ padding:17px 25px;
+ border-radius:7px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ transition:.3s;
+ border:1px solid transparent;
+}
+
+.btn-primary {
+ background:linear-gradient(110deg,#a46aff,#6041e5);
+ box-shadow:0 8px 35px rgba(155,92,255,.23);
+}
+.btn-secondary {
+ border-color:rgba(255,255,255,.3);
+ background:rgba(255,255,255,.04);
+}
+.btn:hover {
+ transform:translateY(-4px);
+ box-shadow:0 12px 35px rgba(40,199,255,.2);
+}
+
+.status {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-top:45px;
+ color:#d8d1e4;
+ font-size:11px;
+ letter-spacing:1px;
+}
+.status-dot {
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#b77aff;
+ box-shadow:0 0 15px #b77aff;
+}
+
+section {padding:105px 9%}
+
+.section-heading {
+ text-align:center;
+ margin-bottom:55px;
+}
+.section-heading small {
+ color:var(--blue);
+ letter-spacing:5px;
+ font-weight:800;
+ font-size:10px;
+}
+.section-heading h2 {
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(27px,4vw,43px);
+ margin-top:18px;
+}
+.section-heading p {
+ color:var(--muted);
+ max-width:600px;
+ margin:15px auto 0;
+ line-height:1.8;
+ font-size:13px;
+}
+
+.about {
+ background:linear-gradient(180deg,#080610,#100b1d);
+}
+.about-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
+}
+.about-image {
+ min-height:380px;
+ border-radius:18px;
+ background:
+ linear-gradient(0deg,rgba(8,6,16,.3),transparent),
+ url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85') center/cover;
+ border:1px solid rgba(155,92,255,.25);
+}
+.about-text h3 {
+ font-family:'Orbitron',sans-serif;
+ font-size:27px;
+ line-height:1.5;
+ margin-bottom:22px;
+}
+.about-text p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.features {background:#0c0915}
+.feature-grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.feature-card {
+ background:linear-gradient(145deg,#171027,#0d0a17);
+ border:1px solid rgba(155,92,255,.16);
+ border-radius:13px;
+ padding:32px 25px;
+ transition:.35s;
+}
+.feature-card:hover {
+ transform:translateY(-8px);
+ border-color:var(--blue);
+ box-shadow:0 15px 40px rgba(40,199,255,.09);
+}
+.feature-icon {
+ font-size:29px;
+ margin-bottom:20px;
+}
+.feature-card h3 {
+ font-size:16px;
+ margin-bottom:12px;
+}
+.feature-card p {
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+.launch {
+ text-align:center;
+ background:radial-gradient(ellipse at center,rgba(120,55,210,.22),transparent 65%),#0b0813;
+}
+.launch-box {
+ max-width:850px;
+ margin:auto;
+ border:1px solid rgba(155,92,255,.3);
+ padding:65px 25px;
+ border-radius:20px;
+ background:rgba(22,14,39,.65);
+}
+.launch-box h2 {
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(30px,6vw,58px);
+ margin:20px 0;
+ background:linear-gradient(90deg,#bd8bff,#4bd8ff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+.launch-box p {
+ color:var(--muted);
+ line-height:1.8;
+ font-size:13px;
+}
+
+.team-preview {background:#080610}
+.team-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+ max-width:850px;
+ margin:auto;
+}
+.team-card {
+ text-align:center;
+ padding:35px 20px;
+ border:1px solid rgba(155,92,255,.3);
+ border-radius:17px;
+ background:linear-gradient(140deg,#171027,#0c0915);
+ transition:.3s;
+}
+.team-card:hover {
+ transform:translateY(-6px);
+ border-color:var(--blue);
+}
+.avatar {
+ width:90px;
+ height:90px;
+ margin:0 auto 20px;
+ border-radius:50%;
+ background:linear-gradient(130deg,#9859ff,#28c7ff);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:'Orbitron',sans-serif;
+ font-size:28px;
+ font-weight:900;
+ border:4px solid #24143d;
+}
+.team-card h3 {
+ font-family:'Orbitron',sans-serif;
+ font-size:17px;
+}
+.team-card p {
+ color:var(--muted);
+ font-size:12px;
+ margin-top:10px;
+}
+.role {
+ display:inline-block;
+ color:#d3a7ff;
+ border:1px solid rgba(155,92,255,.4);
+ padding:7px 13px;
+ border-radius:20px;
+ font-size:9px;
+ font-weight:800;
+ margin-top:17px;
+ letter-spacing:1px;
+}
+
+.community {
+ text-align:center;
+ background:linear-gradient(130deg,#17102a,#080610);
+}
+.community h2 {
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(28px,5vw,47px);
+ margin-bottom:20px;
+}
+.community p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+ max-width:600px;
+ margin:0 auto 30px;
+}
+
+footer {
+ padding:40px 9%;
+ border-top:1px solid rgba(155,92,255,.16);
+ background:#07050d;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+}
+footer p {
+ color:#888197;
+ font-size:10px;
+ line-height:1.8;
+}
+.footer-logo {
+ font-family:'Orbitron',sans-serif;
+ font-size:18px;
+ font-weight:900;
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(30px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:850px) {
+ .nav-links {
+  display:none;
+  position:absolute;
+  top:80px;
+  left:0;
+  width:100%;
+  padding:25px;
+  background:#100b1d;
+  flex-direction:column;
+  gap:24px;
+ }
+ .nav-links.active {display:flex}
+ .menu-btn {display:block}
+ .navbar {padding:0 6%}
+ .hero {padding:130px 7% 80px;min-height:760px}
+ section {padding:85px 7%}
+ .about-grid {grid-template-columns:1fr}
+ .feature-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px) {
+ .nav-button {display:none}
+ .feature-grid,.team-grid {grid-template-columns:1fr}
+ .hero h1 {letter-spacing:-2px}
+ .hero-description {font-size:13px}
+ .hero-buttons {flex-direction:column}
+ .btn {width:100%}
+ .about-image {min-height:260px}
+ footer {text-align:center;justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <a href="#home" class="logo">VALTORA<span>.</span></a>
+
+ <nav class="nav-links" id="navLinks">
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#features">FEATURES</a>
+  <a href="#team">OUR TEAM</a>
+  <a href="#community">COMMUNITY</a>
+ </nav>
+
+ <a class="nav-button" href="https://discord.gg/2TGh4C5Jc" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a>
+
+ <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">THE NEXT GENERATION EXPERIENCE</div>
+
+  <h1>ENTER THE <span>VALTORA</span> WORLD.</h1>
+
+  <p class="hero-description">
+   Your identity. Your journey. Your story.
+   Experience a new generation of multiplayer roleplay,
+   where every decision creates a new beginning.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="https://discord.gg/2TGh4C5Jc" target="_blank" rel="noopener noreferrer" class="btn btn-primary">JOIN OUR COMMUNITY ↗</a>
+   <a href="#about" class="btn btn-secondary">EXPLORE VALTORA</a>
+  </div>
+
+  <div class="status">
+   <span class="status-dot"></span>
+   OFFICIAL PROJECT · COMING SOON
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="section-heading">
+  <small>DISCOVER OUR WORLD</small>
+  <h2>WELCOME TO VALTORA</h2>
+  <p>A new world is being created. Be part of its beginning.</p>
+ </div>
+
+ <div class="about-grid">
+  <div class="about-image"></div>
+
+  <div class="about-text">
+   <h3>MORE THAN A GAME.<br>A NEW IDENTITY.</h3>
+
+   <p>
+    VALTORA ROLEPLAY is an upcoming multiplayer
+    roleplay experience built around freedom,
+    creativity and immersive storytelling.
+   </p>
+
+   <p>
+    Explore a developing city, build your character,
+    discover new opportunities and become part
+    of a growing community.
+   </p>
+
+   <p>
+    Our vision is to bring players a memorable
+    roleplay environment with exciting features
+    and continuous improvements.
+   </p>
+
+   <a href="#features" class="btn btn-primary">DISCOVER FEATURES</a>
+  </div>
+ </div>
+</section>
+
+<section class="features" id="features">
+ <div class="section-heading">
+  <small>WHAT TO EXPECT</small>
+  <h2>BUILT FOR THE FUTURE</h2>
+  <p>Discover some of the experiences planned for VALTORA ROLEPLAY.</p>
+ </div>
+
+ <div class="feature-grid">
+
+  <div class="feature-card">
+   <div class="feature-icon">🏙️</div>
+   <h3>New City Environment</h3>
+   <p>A developing city with new locations, buildings and immersive surroundings.</p>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">🏢</div>
+   <h3>Custom Interiors</h3>
+   <p>Planned custom interiors for important locations and roleplay activities.</p>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">🚘</div>
+   <h3>Premium Vehicles</h3>
+   <p>A diverse vehicle experience with exciting automotive possibilities.</p>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">👮</div>
+   <h3>Factions & Government</h3>
+   <p>Organized departments, public services and faction-based roleplay.</p>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">🏠</div>
+   <h3>Housing & Businesses</h3>
+   <p>Build your future with planned property and business opportunities.</p>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">📱</div>
+   <h3>Mobile Experience</h3>
+   <p>A planned mobile-friendly gameplay experience and interface improvements.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="launch">
+ <div class="launch-box">
+  <small class="eyebrow">THE WAIT IS WORTH IT</small>
+  <h2>COMING SOON</h2>
+  <p>
+   VALTORA ROLEPLAY is currently in development.
+   Our official launch date will be announced
+   through our official community channels.
+  </p>
+  <br>
+  <a href="https://discord.gg/2TGh4C5Jc" target="_blank" rel="noopener noreferrer" class="btn btn-primary">STAY CONNECTED ↗</a>
+ </div>
+</section>
+
+<section class="team-preview" id="team">
+ <div class="section-heading">
+  <small>THE PEOPLE BEHIND THE VISION</small>
+  <h2>MEET OUR TEAM</h2>
+  <p>A dedicated team working towards the future of VALTORA.</p>
+ </div>
+
+ <div class="team-grid">
+
+  <div class="team-card">
+   <div class="avatar">AM</div>
+   <h3>ANSH MISHRA</h3>
+   <p>Founder of Aditya Academy</p>
+   <span class="role">✦ FOUNDER</span>
+  </div>
+
+  <div class="team-card">
+   <div class="avatar">AD</div>
+   <h3>ADITYA</h3>
+   <p>Game Development & Technical Direction</p>
+   <span class="role">✦ HEAD DEVELOPER</span>
+  </div>
+
+  <div class="team-card">
+   <div class="avatar">NI</div>
+   <h3>NITIN</h3>
+   <p>Development & Technical Improvements</p>
+   <span class="role">✦ SENIOR DEVELOPER</span>
+  </div>
+
+  <div class="team-card">
+   <div class="avatar">WA</div>
+   <h3>WARRAICH</h3>
+   <p>Community Management & Development</p>
+   <span class="role">✦ COMMUNITY MANAGER · JUNIOR DEVELOPER</span>
+  </div>
+
+ </div>
+</section>
+
+<section class="community" id="community">
+ <div class="section-heading">
+  <small>JOIN THE MOVEMENT</small>
+ </div>
+
+ <h2>YOUR STORY STARTS HERE.</h2>
+
+ <p>
+  Become part of the VALTORA community.
+  Follow upcoming announcements, development
+  updates and official news.
+ </p>
+
+ <a href="https://discord.gg/2TGh4C5Jc"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-primary">
+    JOIN OFFICIAL DISCORD ↗
+ </a>
+</section>
+
+</main>
+
+<footer>
+ <div>
+  <div class="footer-logo">VALTORA<span style="color:#a46aff">.</span></div>
+  <p>THE NEXT GENERATION ROLEPLAY EXPERIENCE</p>
+ </div>
+
+ <p>© <span id="year"></span> VALTORA ROLEPLAY. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+ document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+ link.addEventListener("click", () => {
+  document.getElementById("navLinks").classList.remove("active");
+ });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
