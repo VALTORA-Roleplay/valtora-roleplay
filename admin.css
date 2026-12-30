@@ -2,12 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --bg: #090817;
-  --panel: rgba(22, 19, 45, .88);
-  --purple: #9b6cff;
-  --blue: #4d9dff;
-  --text: #f7f5ff;
-  --muted: #9995b4;
+  --bg: #080615;
+  --purple: #a855f7;
+  --pink: #ec4899;
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+  --text: #ffffff;
+  --muted: #aaa5c5;
 }
 
 * {
@@ -18,7 +19,7 @@
 
 body {
   min-height: 100vh;
-  background: var(--bg);
+  background: #080615;
   color: var(--text);
   font-family: Inter, sans-serif;
   overflow-x: hidden;
@@ -29,19 +30,28 @@ body {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 15% 20%, #5427a044, transparent 42%),
-    radial-gradient(ellipse at 85% 75%, #1767bd33, transparent 45%),
-    #090817;
+    radial-gradient(ellipse at 10% 15%, #a855f755, transparent 38%),
+    radial-gradient(ellipse at 90% 20%, #ec489944, transparent 35%),
+    radial-gradient(ellipse at 50% 90%, #2563eb55, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, #06b6d433, transparent 35%),
+    #080615;
+  animation: backgroundMove 10s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(35deg); }
 }
 
 .topbar {
-  height: 76px;
+  min-height: 76px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #ffffff12;
-  background: #0b0919cc;
+  border-bottom: 1px solid #ffffff20;
+  background: #100b25cc;
+  backdrop-filter: blur(18px);
 }
 
 .brand {
@@ -56,30 +66,32 @@ body {
 
 .brand small {
   display: block;
-  color: var(--muted);
+  color: var(--cyan);
   font-size: 9px;
   letter-spacing: 3px;
   margin-top: 4px;
 }
 
-.brand-icon, .logo {
+.brand-icon,
+.logo {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #9b6cff, #376dff);
-  box-shadow: 0 0 30px #8055ff66;
+  background: linear-gradient(135deg, #a855f7, #ec4899, #2563eb);
+  box-shadow: 0 0 25px #a855f788;
   font-weight: 900;
 }
 
 .brand-icon {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
 }
 
 .secure-label {
-  color: #8bdfc0;
+  color: #5df5c5;
   font-size: 10px;
   letter-spacing: 1.5px;
+  text-shadow: 0 0 12px #5df5c5;
 }
 
 .page {
@@ -91,34 +103,46 @@ body {
   width: min(460px, 100%);
   margin: 35px auto;
   padding: 42px 36px;
-  border: 1px solid #a17aff38;
-  border-radius: 22px;
-  background: var(--panel);
-  box-shadow: 0 25px 90px #0008, 0 0 50px #8055ff0d;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, #19112e, #10152d) padding-box,
+    linear-gradient(135deg, #a855f7, #ec4899, #22d3ee) border-box;
+  box-shadow:
+    0 25px 90px #0009,
+    0 0 45px #a855f733,
+    0 0 75px #2563eb22;
+  backdrop-filter: blur(20px);
 }
 
 .eyebrow {
-  color: #b18cff;
+  color: #d8a5ff;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.5px;
 }
 
 .logo {
-  width: 65px;
-  height: 65px;
+  width: 72px;
+  height: 72px;
   margin: 30px auto 22px;
-  border-radius: 19px;
-  font-size: 29px;
+  border-radius: 21px;
+  font-size: 32px;
+  box-shadow: 0 0 35px #a855f788;
 }
 
 h1 {
   font-size: clamp(28px, 5vw, 38px);
   font-weight: 900;
   letter-spacing: -1.5px;
+  background: linear-gradient(90deg, #ffffff, #d8a5ff, #67dfff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.login-card h1, .login-card > .subtitle {
+.login-card h1,
+.login-card > .subtitle {
   text-align: center;
 }
 
@@ -136,27 +160,28 @@ form {
 label {
   display: block;
   margin: 19px 0 9px;
-  color: #d5d0e9;
+  color: #e7dfff;
   font-size: 12px;
   font-weight: 700;
 }
 
 input {
   width: 100%;
-  height: 51px;
+  height: 53px;
   padding: 0 15px;
-  border: 1px solid #ffffff1b;
-  border-radius: 10px;
+  border: 1px solid #a855f755;
+  border-radius: 11px;
   outline: none;
-  background: #0d0b20;
+  background: #0b0920;
   color: white;
   font: inherit;
   font-size: 13px;
+  transition: .25s;
 }
 
 input:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px #9b6cff18;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px #22d3ee22, 0 0 20px #22d3ee33;
 }
 
 button {
@@ -164,28 +189,38 @@ button {
   border: none;
   font-family: inherit;
   font-weight: 800;
-  transition: .2s;
+  transition: .25s ease;
 }
 
 #loginButton {
   width: 100%;
-  min-height: 53px;
+  min-height: 55px;
   margin-top: 27px;
-  border-radius: 10px;
+  border-radius: 11px;
   color: white;
-  background: linear-gradient(110deg, #9258f5, #376eff);
-  box-shadow: 0 8px 25px #7654e944;
+  background: linear-gradient(110deg, #9333ea, #ec4899, #2563eb);
+  background-size: 200% 200%;
+  box-shadow: 0 8px 28px #a855f755;
+  animation: gradientFlow 5s ease infinite;
 }
 
-#loginButton:hover, .module button:hover {
-  filter: brightness(1.18);
-  transform: translateY(-2px);
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#loginButton:hover,
+.module button:hover {
+  filter: brightness(1.2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #a855f755;
 }
 
 .login-footer {
   margin-top: 27px;
   padding-top: 20px;
-  border-top: 1px solid #ffffff12;
+  border-top: 1px solid #ffffff18;
   text-align: center;
   color: var(--muted);
   font-size: 11px;
@@ -194,7 +229,7 @@ button {
 .message {
   min-height: 20px;
   margin-top: 15px;
-  color: #ffb7b7;
+  color: #ff9dbb;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -208,10 +243,10 @@ button {
 }
 
 .logout {
-  background: #ff53631a;
-  border: 1px solid #ff536344;
-  border-radius: 9px;
-  color: #ff8994;
+  background: linear-gradient(135deg, #ec489933, #9333ea33);
+  border: 1px solid #ec489977;
+  border-radius: 10px;
+  color: #ff9ecb;
   padding: 13px 18px;
 }
 
@@ -219,15 +254,17 @@ button {
   display: flex;
   align-items: center;
   gap: 17px;
-  padding: 23px;
-  border: 1px solid #9b6cff55;
-  border-radius: 15px;
-  background: linear-gradient(110deg, #522a963b, #164e8c2b);
+  padding: 25px;
+  border: 1px solid #a855f788;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #9333ea44, #ec489933, #2563eb44);
+  box-shadow: 0 0 35px #9333ea22;
 }
 
 .owner-symbol {
-  font-size: 28px;
-  color: #b78cff;
+  font-size: 30px;
+  color: #e9a8ff;
+  text-shadow: 0 0 18px #a855f7;
 }
 
 .owner-banner strong {
@@ -236,23 +273,23 @@ button {
 }
 
 .owner-banner p {
-  color: var(--muted);
+  color: #c2b8e5;
   font-size: 11px;
   margin-top: 7px;
 }
 
 .online-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   margin-left: auto;
   border-radius: 50%;
-  background: #58e6a8;
-  box-shadow: 0 0 13px #58e6a8;
+  background: #5df5c5;
+  box-shadow: 0 0 16px #5df5c5;
 }
 
 .section-heading {
   margin: 43px 0 18px;
-  color: #aaa4c7;
+  color: #d6a6ff;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -265,16 +302,34 @@ button {
 }
 
 .module {
-  padding: 24px;
-  min-height: 200px;
-  border: 1px solid #ffffff17;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #211a3b, #11132c);
+  padding: 25px;
+  min-height: 210px;
+  border: 1px solid #a855f744;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #24143e, #101b37);
+  box-shadow: 0 12px 35px #0005;
+  transition: .3s ease;
+}
+
+.module:nth-child(2) {
+  border-color: #ec489955;
+  background: linear-gradient(145deg, #35152f, #17152e);
+}
+
+.module:nth-child(3) {
+  border-color: #22d3ee55;
+  background: linear-gradient(145deg, #102c3e, #15152e);
+}
+
+.module:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #a855f733;
 }
 
 .module-icon {
-  color: #ae88ff;
-  font-size: 27px;
+  color: #d6a6ff;
+  font-size: 29px;
+  text-shadow: 0 0 15px #a855f7;
 }
 
 .module h3 {
@@ -292,16 +347,16 @@ button {
 .module button {
   margin-top: 20px;
   background: transparent;
-  color: #9f89ff;
+  color: #d6a6ff;
   font-size: 10px;
   letter-spacing: 1px;
 }
 
 footer {
   padding: 25px;
-  border-top: 1px solid #ffffff12;
+  border-top: 1px solid #ffffff18;
   text-align: center;
-  color: #77718e;
+  color: #aaa0c7;
   font-size: 10px;
   letter-spacing: 1px;
 }
